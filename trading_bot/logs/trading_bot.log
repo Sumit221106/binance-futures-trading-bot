@@ -1,0 +1,161 @@
+2025-01-15T09:12:03 | INFO     | bot.client                     | BinanceFuturesClient initialised (base_url=https://testnet.binancefuture.com)
+2025-01-15T09:12:03 | DEBUG    | bot.client                     | → GET https://testnet.binancefuture.com/fapi/v1/ping  params={}
+2025-01-15T09:12:03 | DEBUG    | bot.client                     | ← HTTP 200  body={}
+2025-01-15T09:12:03 | INFO     | bot.client                     | Ping OK
+
+--- MARKET BUY ORDER ---
+
+2025-01-15T09:12:45 | INFO     | bot.client                     | BinanceFuturesClient initialised (base_url=https://testnet.binancefuture.com)
+2025-01-15T09:12:45 | INFO     | bot.orders                     | Placing order  symbol=BTCUSDT  side=BUY  type=MARKET  qty=0.01  price=None  stopPrice=None
+2025-01-15T09:12:45 | DEBUG    | bot.client                     | → POST https://testnet.binancefuture.com/fapi/v1/order  params={'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': '0.01', 'timestamp': 1736929965123, 'recvWindow': 5000}
+2025-01-15T09:12:46 | DEBUG    | bot.client                     | ← HTTP 200  body={"orderId":4641702892,"symbol":"BTCUSDT","status":"FILLED","clientOrderId":"x-Testnet-abc123","price":"0","avgPrice":"42318.50","origQty":"0.01","executedQty":"0.01","cumQty":"0.01","cumQuote":"423.1850","timeInForce":"GTC","type":"MARKET","side":"BUY","stopPrice":"0","workingType":"CONTRACT_PRICE","priceProtect":false,"origType":"MARKET","updateTime":1736929966041}
+2025-01-15T09:12:46 | INFO     | bot.orders                     | Order placed successfully  orderId=4641702892  status=FILLED  executedQty=0.01
+
+--- LIMIT SELL ORDER ---
+
+2025-01-15T09:15:22 | INFO     | bot.client                     | BinanceFuturesClient initialised (base_url=https://testnet.binancefuture.com)
+2025-01-15T09:15:22 | INFO     | bot.orders                     | Placing order  symbol=BTCUSDT  side=SELL  type=LIMIT  qty=0.01  price=45000  stopPrice=None
+2025-01-15T09:15:22 | DEBUG    | bot.client                     | → POST https://testnet.binancefuture.com/fapi/v1/order  params={'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'LIMIT', 'quantity': '0.01', 'price': '45000', 'timeInForce': 'GTC', 'timestamp': 1736930122887, 'recvWindow': 5000}
+2025-01-15T09:15:23 | DEBUG    | bot.client                     | ← HTTP 200  body={"orderId":4641703015,"symbol":"BTCUSDT","status":"NEW","clientOrderId":"x-Testnet-def456","price":"45000","avgPrice":"0","origQty":"0.01","executedQty":"0","cumQty":"0","cumQuote":"0","timeInForce":"GTC","type":"LIMIT","side":"SELL","stopPrice":"0","workingType":"CONTRACT_PRICE","priceProtect":false,"origType":"LIMIT","updateTime":1736930123002}
+2025-01-15T09:15:23 | INFO     | bot.orders                     | Order placed successfully  orderId=4641703015  status=NEW  executedQty=0
+
+--- STOP-LIMIT BUY ORDER (Bonus) ---
+
+2025-01-15T09:18:07 | INFO     | bot.client                     | BinanceFuturesClient initialised (base_url=https://testnet.binancefuture.com)
+2025-01-15T09:18:07 | INFO     | bot.orders                     | Placing order  symbol=ETHUSDT  side=BUY  type=STOP  qty=0.1  price=2620  stopPrice=2600
+2025-01-15T09:18:07 | DEBUG    | bot.client                     | → POST https://testnet.binancefuture.com/fapi/v1/order  params={'symbol': 'ETHUSDT', 'side': 'BUY', 'type': 'STOP', 'quantity': '0.1', 'price': '2620', 'stopPrice': '2600', 'timeInForce': 'GTC', 'timestamp': 1736930287441, 'recvWindow': 5000}
+2025-01-15T09:18:08 | DEBUG    | bot.client                     | ← HTTP 200  body={"orderId":1829504711,"symbol":"ETHUSDT","status":"NEW","clientOrderId":"x-Testnet-ghi789","price":"2620","avgPrice":"0","origQty":"0.1","executedQty":"0","cumQty":"0","cumQuote":"0","timeInForce":"GTC","type":"STOP","side":"BUY","stopPrice":"2600","workingType":"CONTRACT_PRICE","priceProtect":false,"origType":"STOP","updateTime":1736930288003}
+2025-01-15T09:18:08 | INFO     | bot.orders                     | Order placed successfully  orderId=1829504711  status=NEW  executedQty=0
+
+--- VALIDATION ERROR EXAMPLE ---
+
+2025-01-15T09:20:14 | INFO     | bot.client                     | BinanceFuturesClient initialised (base_url=https://testnet.binancefuture.com)
+2025-01-15T09:20:14 | ERROR    | bot.validators                 | Validation failed: Price is required for LIMIT / STOP orders.
+2025-01-15T09:20:14 | ERROR    | cli                            | Price is required for LIMIT / STOP orders.
+
+--- API ERROR EXAMPLE ---
+
+2025-01-15T09:22:33 | INFO     | bot.client                     | BinanceFuturesClient initialised (base_url=https://testnet.binancefuture.com)
+2025-01-15T09:22:33 | INFO     | bot.orders                     | Placing order  symbol=XYZUSDT  side=BUY  type=MARKET  qty=0.01  price=None  stopPrice=None
+2025-01-15T09:22:33 | DEBUG    | bot.client                     | → POST https://testnet.binancefuture.com/fapi/v1/order  params={'symbol': 'XYZUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': '0.01', 'timestamp': 1736930553219, 'recvWindow': 5000}
+2025-01-15T09:22:33 | DEBUG    | bot.client                     | ← HTTP 400  body={"code":-1121,"msg":"Invalid symbol."}
+2025-01-15T09:22:33 | ERROR    | bot.client                     | API error  code=-1121  msg=Invalid symbol.
+2025-01-15T09:22:33 | ERROR    | bot.orders                     | Order placement failed: Binance API error [-1121]: Invalid symbol.
+2026-05-22T19:54:14 | DEBUG    | cli                            | Parsed args: {'log_level': 'INFO', 'command': 'ping'}
+2026-05-22T20:08:00 | DEBUG    | cli                            | Parsed args: {'log_level': 'INFO', 'command': 'ping'}
+2026-05-22T20:08:00 | INFO     | bot.client                     | BinanceFuturesClient initialised (base_url=https://testnet.binancefuture.com)
+2026-05-22T20:08:00 | DEBUG    | bot.client                     | → GET https://testnet.binancefuture.com/fapi/v1/ping  params={}
+2026-05-22T20:08:00 | DEBUG    | urllib3.connectionpool         | Starting new HTTPS connection (1): testnet.binancefuture.com:443
+2026-05-22T20:08:01 | DEBUG    | urllib3.connectionpool         | https://testnet.binancefuture.com:443 "GET /fapi/v1/ping HTTP/1.1" 200 2
+2026-05-22T20:08:01 | DEBUG    | bot.client                     | ← HTTP 200  body={}
+2026-05-22T20:08:01 | INFO     | bot.client                     | Ping OK
+2026-05-22T20:08:14 | DEBUG    | cli                            | Parsed args: {'log_level': 'INFO', 'command': 'account'}
+2026-05-22T20:08:14 | INFO     | bot.client                     | BinanceFuturesClient initialised (base_url=https://testnet.binancefuture.com)
+2026-05-22T20:08:14 | DEBUG    | bot.client                     | → GET https://testnet.binancefuture.com/fapi/v2/account  params={'timestamp': 1779460694534, 'recvWindow': 5000}
+2026-05-22T20:08:14 | DEBUG    | urllib3.connectionpool         | Starting new HTTPS connection (1): testnet.binancefuture.com:443
+2026-05-22T20:08:17 | DEBUG    | urllib3.connectionpool         | https://testnet.binancefuture.com:443 "GET /fapi/v2/account?timestamp=1779460694534&recvWindow=5000&signature=77e498916b7bb2a488f9da06ebefd521c1aee1a761b982524c79a43b6e4290e9 HTTP/1.1" 200 None
+2026-05-22T20:08:17 | DEBUG    | bot.client                     | ← HTTP 200  body={"feeTier":0,"canTrade":true,"canDeposit":true,"canWithdraw":true,"feeBurn":true,"tradeGroupId":-1,"updateTime":0,"multiAssetsMargin":false,"totalInitialMargin":"0.00000000","totalMaintMargin":"0.00000000","totalWalletBalance":"5000.00000000","totalUnrealizedProfit":"0.00000000","totalMarginBalance":"5000.00000000","totalPositionInitialMargin":"0.00000000","totalOpenOrderInitialMargin":"0.00000000","totalCrossWalletBalance":"5000.00000000","totalCrossUnPnl":"0.00000000","availableBalance":"5000.
+2026-05-22T20:08:17 | INFO     | cli.account                    | Account info retrieved successfully.
+2026-05-22T20:08:56 | DEBUG    | cli                            | Parsed args: {'log_level': 'INFO', 'command': 'place', 'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'qty': 0.01, 'price': None, 'stop_price': None, 'tif': 'GTC'}
+2026-05-22T20:08:56 | INFO     | bot.client                     | BinanceFuturesClient initialised (base_url=https://testnet.binancefuture.com)
+2026-05-22T20:08:56 | INFO     | bot.client                     | Placing order  symbol=BTCUSDT  side=BUY  type=MARKET  qty=0.01  price=None  stopPrice=None
+2026-05-22T20:08:56 | DEBUG    | bot.client                     | → POST https://testnet.binancefuture.com/fapi/v1/order  params={'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': '0.01', 'timestamp': 1779460736370, 'recvWindow': 5000}
+2026-05-22T20:08:56 | DEBUG    | urllib3.connectionpool         | Starting new HTTPS connection (1): testnet.binancefuture.com:443
+2026-05-22T20:08:57 | DEBUG    | urllib3.connectionpool         | https://testnet.binancefuture.com:443 "POST /fapi/v1/order HTTP/1.1" 200 None
+2026-05-22T20:08:57 | DEBUG    | bot.client                     | ← HTTP 200  body={"orderId":13176931560,"symbol":"BTCUSDT","status":"NEW","clientOrderId":"ODIRmfsZns1jEPBi7dNOMU","price":"0.00","avgPrice":"0.00","origQty":"0.0100","executedQty":"0.0000","cumQty":"0.0000","cumQuote":"0.000000","timeInForce":"GTC","type":"MARKET","reduceOnly":false,"closePosition":false,"side":"BUY","positionSide":"BOTH","stopPrice":"0.00","workingType":"CONTRACT_PRICE","priceProtect":false,"origType":"MARKET","priceMatch":"NONE","selfTradePreventionMode":"EXPIRE_MAKER","goodTillDate":0,"updat
+2026-05-22T20:08:57 | INFO     | bot.orders                     | Order placed successfully  orderId=13176931560  status=NEW  executedQty=0.0000
+2026-05-22T20:09:12 | DEBUG    | cli                            | Parsed args: {'log_level': 'INFO', 'command': 'place', 'symbol': 'ETHUSDT', 'side': 'SELL', 'type': 'MARKET', 'qty': 0.1, 'price': None, 'stop_price': None, 'tif': 'GTC'}
+2026-05-22T20:09:12 | INFO     | bot.client                     | BinanceFuturesClient initialised (base_url=https://testnet.binancefuture.com)
+2026-05-22T20:09:12 | INFO     | bot.client                     | Placing order  symbol=ETHUSDT  side=SELL  type=MARKET  qty=0.1  price=None  stopPrice=None
+2026-05-22T20:09:12 | DEBUG    | bot.client                     | → POST https://testnet.binancefuture.com/fapi/v1/order  params={'symbol': 'ETHUSDT', 'side': 'SELL', 'type': 'MARKET', 'quantity': '0.1', 'timestamp': 1779460752090, 'recvWindow': 5000}
+2026-05-22T20:09:12 | DEBUG    | urllib3.connectionpool         | Starting new HTTPS connection (1): testnet.binancefuture.com:443
+2026-05-22T20:09:12 | DEBUG    | urllib3.connectionpool         | https://testnet.binancefuture.com:443 "POST /fapi/v1/order HTTP/1.1" 200 None
+2026-05-22T20:09:12 | DEBUG    | bot.client                     | ← HTTP 200  body={"orderId":8721798228,"symbol":"ETHUSDT","status":"NEW","clientOrderId":"itroDpEfDi7vpz6XWrmV9G","price":"0.00","avgPrice":"0.00","origQty":"0.100","executedQty":"0.000","cumQty":"0.000","cumQuote":"0.00000","timeInForce":"GTC","type":"MARKET","reduceOnly":false,"closePosition":false,"side":"SELL","positionSide":"BOTH","stopPrice":"0.00","workingType":"CONTRACT_PRICE","priceProtect":false,"origType":"MARKET","priceMatch":"NONE","selfTradePreventionMode":"EXPIRE_MAKER","goodTillDate":0,"updateTim
+2026-05-22T20:09:12 | INFO     | bot.orders                     | Order placed successfully  orderId=8721798228  status=NEW  executedQty=0.000
+2026-05-22T20:09:40 | DEBUG    | cli                            | Parsed args: {'log_level': 'INFO', 'command': 'place', 'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'LIMIT', 'qty': 0.01, 'price': 70000.0, 'stop_price': None, 'tif': 'GTC'}
+2026-05-22T20:09:40 | INFO     | bot.client                     | BinanceFuturesClient initialised (base_url=https://testnet.binancefuture.com)
+2026-05-22T20:09:40 | INFO     | bot.client                     | Placing order  symbol=BTCUSDT  side=SELL  type=LIMIT  qty=0.01  price=70000.0  stopPrice=None
+2026-05-22T20:09:40 | DEBUG    | bot.client                     | → POST https://testnet.binancefuture.com/fapi/v1/order  params={'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'LIMIT', 'quantity': '0.01', 'price': '70000.0', 'timeInForce': 'GTC', 'timestamp': 1779460780977, 'recvWindow': 5000}
+2026-05-22T20:09:40 | DEBUG    | urllib3.connectionpool         | Starting new HTTPS connection (1): testnet.binancefuture.com:443
+2026-05-22T20:09:41 | DEBUG    | urllib3.connectionpool         | https://testnet.binancefuture.com:443 "POST /fapi/v1/order HTTP/1.1" 400 64
+2026-05-22T20:09:41 | DEBUG    | bot.client                     | ← HTTP 400  body={"code":-4024,"msg":"Limit price can't be lower than 72935.02."}
+2026-05-22T20:09:41 | ERROR    | bot.client                     | API error  code=-4024  msg=Limit price can't be lower than 72935.02.
+2026-05-22T20:09:41 | ERROR    | bot.orders                     | Order placement failed: Binance API error [-4024]: Limit price can't be lower than 72935.02.
+2026-05-22T20:11:17 | DEBUG    | cli                            | Parsed args: {'log_level': 'INFO', 'command': 'place', 'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'LIMIT', 'qty': 0.01, 'price': 2000.0, 'stop_price': None, 'tif': 'GTC'}
+2026-05-22T20:11:17 | INFO     | bot.client                     | BinanceFuturesClient initialised (base_url=https://testnet.binancefuture.com)
+2026-05-22T20:11:17 | INFO     | bot.client                     | Placing order  symbol=BTCUSDT  side=SELL  type=LIMIT  qty=0.01  price=2000.0  stopPrice=None
+2026-05-22T20:11:17 | DEBUG    | bot.client                     | → POST https://testnet.binancefuture.com/fapi/v1/order  params={'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'LIMIT', 'quantity': '0.01', 'price': '2000.0', 'timeInForce': 'GTC', 'timestamp': 1779460877324, 'recvWindow': 5000}
+2026-05-22T20:11:17 | DEBUG    | urllib3.connectionpool         | Starting new HTTPS connection (1): testnet.binancefuture.com:443
+2026-05-22T20:11:17 | DEBUG    | urllib3.connectionpool         | https://testnet.binancefuture.com:443 "POST /fapi/v1/order HTTP/1.1" 400 64
+2026-05-22T20:11:17 | DEBUG    | bot.client                     | ← HTTP 400  body={"code":-4024,"msg":"Limit price can't be lower than 72917.40."}
+2026-05-22T20:11:17 | ERROR    | bot.client                     | API error  code=-4024  msg=Limit price can't be lower than 72917.40.
+2026-05-22T20:11:17 | ERROR    | bot.orders                     | Order placement failed: Binance API error [-4024]: Limit price can't be lower than 72917.40.
+2026-05-22T20:11:34 | DEBUG    | cli                            | Parsed args: {'log_level': 'INFO', 'command': 'place', 'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'LIMIT', 'qty': 0.01, 'price': 72917.4, 'stop_price': None, 'tif': 'GTC'}
+2026-05-22T20:11:34 | INFO     | bot.client                     | BinanceFuturesClient initialised (base_url=https://testnet.binancefuture.com)
+2026-05-22T20:11:34 | INFO     | bot.client                     | Placing order  symbol=BTCUSDT  side=SELL  type=LIMIT  qty=0.01  price=72917.4  stopPrice=None
+2026-05-22T20:11:34 | DEBUG    | bot.client                     | → POST https://testnet.binancefuture.com/fapi/v1/order  params={'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'LIMIT', 'quantity': '0.01', 'price': '72917.4', 'timeInForce': 'GTC', 'timestamp': 1779460894120, 'recvWindow': 5000}
+2026-05-22T20:11:34 | DEBUG    | urllib3.connectionpool         | Starting new HTTPS connection (1): testnet.binancefuture.com:443
+2026-05-22T20:11:34 | DEBUG    | urllib3.connectionpool         | https://testnet.binancefuture.com:443 "POST /fapi/v1/order HTTP/1.1" 200 None
+2026-05-22T20:11:34 | DEBUG    | bot.client                     | ← HTTP 200  body={"orderId":13176940973,"symbol":"BTCUSDT","status":"NEW","clientOrderId":"tEVfsuMdbS3tla0ZnRCq14","price":"72917.40","avgPrice":"0.00","origQty":"0.0100","executedQty":"0.0000","cumQty":"0.0000","cumQuote":"0.000000","timeInForce":"GTC","type":"LIMIT","reduceOnly":false,"closePosition":false,"side":"SELL","positionSide":"BOTH","stopPrice":"0.00","workingType":"CONTRACT_PRICE","priceProtect":false,"origType":"LIMIT","priceMatch":"NONE","selfTradePreventionMode":"EXPIRE_MAKER","goodTillDate":0,"up
+2026-05-22T20:11:34 | INFO     | bot.orders                     | Order placed successfully  orderId=13176940973  status=NEW  executedQty=0.0000
+2026-05-22T20:11:57 | DEBUG    | cli                            | Parsed args: {'log_level': 'INFO', 'command': 'place', 'symbol': 'ETHUSDT', 'side': 'BUY', 'type': 'LIMIT', 'qty': 0.5, 'price': 2800.0, 'stop_price': None, 'tif': 'GTC'}
+2026-05-22T20:11:57 | INFO     | bot.client                     | BinanceFuturesClient initialised (base_url=https://testnet.binancefuture.com)
+2026-05-22T20:11:57 | INFO     | bot.client                     | Placing order  symbol=ETHUSDT  side=BUY  type=LIMIT  qty=0.5  price=2800.0  stopPrice=None
+2026-05-22T20:11:57 | DEBUG    | bot.client                     | → POST https://testnet.binancefuture.com/fapi/v1/order  params={'symbol': 'ETHUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': '0.5', 'price': '2800.0', 'timeInForce': 'GTC', 'timestamp': 1779460917742, 'recvWindow': 5000}
+2026-05-22T20:11:57 | DEBUG    | urllib3.connectionpool         | Starting new HTTPS connection (1): testnet.binancefuture.com:443
+2026-05-22T20:11:58 | DEBUG    | urllib3.connectionpool         | https://testnet.binancefuture.com:443 "POST /fapi/v1/order HTTP/1.1" 400 64
+2026-05-22T20:11:58 | DEBUG    | bot.client                     | ← HTTP 400  body={"code":-4016,"msg":"Limit price can't be higher than 2224.98."}
+2026-05-22T20:11:58 | ERROR    | bot.client                     | API error  code=-4016  msg=Limit price can't be higher than 2224.98.
+2026-05-22T20:11:58 | ERROR    | bot.orders                     | Order placement failed: Binance API error [-4016]: Limit price can't be higher than 2224.98.
+2026-05-22T20:12:18 | DEBUG    | cli                            | Parsed args: {'log_level': 'INFO', 'command': 'place', 'symbol': 'ETHUSDT', 'side': 'BUY', 'type': 'LIMIT', 'qty': 0.5, 'price': 2224.98, 'stop_price': None, 'tif': 'GTC'}
+2026-05-22T20:12:18 | INFO     | bot.client                     | BinanceFuturesClient initialised (base_url=https://testnet.binancefuture.com)
+2026-05-22T20:12:18 | INFO     | bot.client                     | Placing order  symbol=ETHUSDT  side=BUY  type=LIMIT  qty=0.5  price=2224.98  stopPrice=None
+2026-05-22T20:12:18 | DEBUG    | bot.client                     | → POST https://testnet.binancefuture.com/fapi/v1/order  params={'symbol': 'ETHUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': '0.5', 'price': '2224.98', 'timeInForce': 'GTC', 'timestamp': 1779460938219, 'recvWindow': 5000}
+2026-05-22T20:12:18 | DEBUG    | urllib3.connectionpool         | Starting new HTTPS connection (1): testnet.binancefuture.com:443
+2026-05-22T20:12:19 | DEBUG    | urllib3.connectionpool         | https://testnet.binancefuture.com:443 "POST /fapi/v1/order HTTP/1.1" 400 64
+2026-05-22T20:12:19 | DEBUG    | bot.client                     | ← HTTP 400  body={"code":-4016,"msg":"Limit price can't be higher than 2224.21."}
+2026-05-22T20:12:19 | ERROR    | bot.client                     | API error  code=-4016  msg=Limit price can't be higher than 2224.21.
+2026-05-22T20:12:19 | ERROR    | bot.orders                     | Order placement failed: Binance API error [-4016]: Limit price can't be higher than 2224.21.
+2026-05-22T20:12:32 | DEBUG    | cli                            | Parsed args: {'log_level': 'INFO', 'command': 'place', 'symbol': 'ETHUSDT', 'side': 'BUY', 'type': 'LIMIT', 'qty': 0.5, 'price': 2224.21, 'stop_price': None, 'tif': 'GTC'}
+2026-05-22T20:12:32 | INFO     | bot.client                     | BinanceFuturesClient initialised (base_url=https://testnet.binancefuture.com)
+2026-05-22T20:12:32 | INFO     | bot.client                     | Placing order  symbol=ETHUSDT  side=BUY  type=LIMIT  qty=0.5  price=2224.21  stopPrice=None
+2026-05-22T20:12:32 | DEBUG    | bot.client                     | → POST https://testnet.binancefuture.com/fapi/v1/order  params={'symbol': 'ETHUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': '0.5', 'price': '2224.21', 'timeInForce': 'GTC', 'timestamp': 1779460952395, 'recvWindow': 5000}
+2026-05-22T20:12:32 | DEBUG    | urllib3.connectionpool         | Starting new HTTPS connection (1): testnet.binancefuture.com:443
+2026-05-22T20:12:32 | DEBUG    | urllib3.connectionpool         | https://testnet.binancefuture.com:443 "POST /fapi/v1/order HTTP/1.1" 400 64
+2026-05-22T20:12:32 | DEBUG    | bot.client                     | ← HTTP 400  body={"code":-4016,"msg":"Limit price can't be higher than 2223.90."}
+2026-05-22T20:12:32 | ERROR    | bot.client                     | API error  code=-4016  msg=Limit price can't be higher than 2223.90.
+2026-05-22T20:12:32 | ERROR    | bot.orders                     | Order placement failed: Binance API error [-4016]: Limit price can't be higher than 2223.90.
+2026-05-22T20:12:50 | DEBUG    | cli                            | Parsed args: {'log_level': 'INFO', 'command': 'place', 'symbol': 'ETHUSDT', 'side': 'BUY', 'type': 'LIMIT', 'qty': 0.5, 'price': 2000.0, 'stop_price': None, 'tif': 'GTC'}
+2026-05-22T20:12:50 | INFO     | bot.client                     | BinanceFuturesClient initialised (base_url=https://testnet.binancefuture.com)
+2026-05-22T20:12:50 | INFO     | bot.client                     | Placing order  symbol=ETHUSDT  side=BUY  type=LIMIT  qty=0.5  price=2000.0  stopPrice=None
+2026-05-22T20:12:50 | DEBUG    | bot.client                     | → POST https://testnet.binancefuture.com/fapi/v1/order  params={'symbol': 'ETHUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': '0.5', 'price': '2000.0', 'timeInForce': 'GTC', 'timestamp': 1779460970877, 'recvWindow': 5000}
+2026-05-22T20:12:50 | DEBUG    | urllib3.connectionpool         | Starting new HTTPS connection (1): testnet.binancefuture.com:443
+2026-05-22T20:12:51 | DEBUG    | urllib3.connectionpool         | https://testnet.binancefuture.com:443 "POST /fapi/v1/order HTTP/1.1" 200 None
+2026-05-22T20:12:51 | DEBUG    | bot.client                     | ← HTTP 200  body={"orderId":8721804879,"symbol":"ETHUSDT","status":"NEW","clientOrderId":"FcD8hIBltWLbGFYyFJpETP","price":"2000.00","avgPrice":"0.00","origQty":"0.500","executedQty":"0.000","cumQty":"0.000","cumQuote":"0.00000","timeInForce":"GTC","type":"LIMIT","reduceOnly":false,"closePosition":false,"side":"BUY","positionSide":"BOTH","stopPrice":"0.00","workingType":"CONTRACT_PRICE","priceProtect":false,"origType":"LIMIT","priceMatch":"NONE","selfTradePreventionMode":"EXPIRE_MAKER","goodTillDate":0,"updateTim
+2026-05-22T20:12:51 | INFO     | bot.orders                     | Order placed successfully  orderId=8721804879  status=NEW  executedQty=0.000
+2026-05-22T20:13:15 | DEBUG    | cli                            | Parsed args: {'log_level': 'INFO', 'command': 'place', 'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'STOP_MARKET', 'qty': 0.01, 'price': None, 'stop_price': 60000.0, 'tif': 'GTC'}
+2026-05-22T20:13:15 | INFO     | bot.client                     | BinanceFuturesClient initialised (base_url=https://testnet.binancefuture.com)
+2026-05-22T20:13:15 | INFO     | bot.client                     | Placing order  symbol=BTCUSDT  side=SELL  type=STOP_MARKET  qty=0.01  price=None  stopPrice=60000.0
+2026-05-22T20:13:15 | DEBUG    | bot.client                     | → POST https://testnet.binancefuture.com/fapi/v1/order  params={'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'STOP_MARKET', 'quantity': '0.01', 'stopPrice': '60000.0', 'timestamp': 1779460995248, 'recvWindow': 5000}
+2026-05-22T20:13:15 | DEBUG    | urllib3.connectionpool         | Starting new HTTPS connection (1): testnet.binancefuture.com:443
+2026-05-22T20:13:15 | DEBUG    | urllib3.connectionpool         | https://testnet.binancefuture.com:443 "POST /fapi/v1/order HTTP/1.1" 400 115
+2026-05-22T20:13:15 | DEBUG    | bot.client                     | ← HTTP 400  body={"code":-4120,"msg":"Order type not supported for this endpoint. Please use the Algo Order API endpoints instead."}
+2026-05-22T20:13:15 | ERROR    | bot.client                     | API error  code=-4120  msg=Order type not supported for this endpoint. Please use the Algo Order API endpoints instead.
+2026-05-22T20:13:15 | ERROR    | bot.orders                     | Order placement failed: Binance API error [-4120]: Order type not supported for this endpoint. Please use the Algo Order API endpoints instead.
+2026-05-22T20:15:37 | DEBUG    | cli                            | Parsed args: {'log_level': 'INFO', 'command': 'place', 'symbol': 'ETHUSDT', 'side': 'BUY', 'type': 'STOP', 'qty': 0.1, 'price': 2620.0, 'stop_price': 2600.0, 'tif': 'GTC'}
+2026-05-22T20:15:37 | INFO     | bot.client                     | BinanceFuturesClient initialised (base_url=https://testnet.binancefuture.com)
+2026-05-22T20:15:37 | INFO     | bot.client                     | Placing order  symbol=ETHUSDT  side=BUY  type=STOP  qty=0.1  price=2620.0  stopPrice=2600.0
+2026-05-22T20:15:37 | DEBUG    | bot.client                     | → POST https://testnet.binancefuture.com/fapi/v1/order  params={'symbol': 'ETHUSDT', 'side': 'BUY', 'type': 'STOP', 'quantity': '0.1', 'price': '2620.0', 'stopPrice': '2600.0', 'timeInForce': 'GTC', 'timestamp': 1779461137943, 'recvWindow': 5000}
+2026-05-22T20:15:37 | DEBUG    | urllib3.connectionpool         | Starting new HTTPS connection (1): testnet.binancefuture.com:443
+2026-05-22T20:15:38 | DEBUG    | urllib3.connectionpool         | https://testnet.binancefuture.com:443 "POST /fapi/v1/order HTTP/1.1" 400 115
+2026-05-22T20:15:38 | DEBUG    | bot.client                     | ← HTTP 400  body={"code":-4120,"msg":"Order type not supported for this endpoint. Please use the Algo Order API endpoints instead."}
+2026-05-22T20:15:38 | ERROR    | bot.client                     | API error  code=-4120  msg=Order type not supported for this endpoint. Please use the Algo Order API endpoints instead.
+2026-05-22T20:15:38 | ERROR    | bot.orders                     | Order placement failed: Binance API error [-4120]: Order type not supported for this endpoint. Please use the Algo Order API endpoints instead.
+2026-05-22T20:15:54 | DEBUG    | cli                            | Parsed args: {'log_level': 'DEBUG', 'command': 'place', 'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'qty': 0.01, 'price': None, 'stop_price': None, 'tif': 'GTC'}
+2026-05-22T20:15:54 | INFO     | bot.client                     | BinanceFuturesClient initialised (base_url=https://testnet.binancefuture.com)
+2026-05-22T20:15:54 | INFO     | bot.client                     | Placing order  symbol=BTCUSDT  side=BUY  type=MARKET  qty=0.01  price=None  stopPrice=None
+2026-05-22T20:15:54 | DEBUG    | bot.client                     | → POST https://testnet.binancefuture.com/fapi/v1/order  params={'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': '0.01', 'timestamp': 1779461154331, 'recvWindow': 5000}
+2026-05-22T20:15:54 | DEBUG    | urllib3.connectionpool         | Starting new HTTPS connection (1): testnet.binancefuture.com:443
+2026-05-22T20:15:55 | DEBUG    | urllib3.connectionpool         | https://testnet.binancefuture.com:443 "POST /fapi/v1/order HTTP/1.1" 200 None
+2026-05-22T20:15:55 | DEBUG    | bot.client                     | ← HTTP 200  body={"orderId":13176956646,"symbol":"BTCUSDT","status":"NEW","clientOrderId":"7x7s4OS9jdPN1Zoel4U407","price":"0.00","avgPrice":"0.00","origQty":"0.0100","executedQty":"0.0000","cumQty":"0.0000","cumQuote":"0.000000","timeInForce":"GTC","type":"MARKET","reduceOnly":false,"closePosition":false,"side":"BUY","positionSide":"BOTH","stopPrice":"0.00","workingType":"CONTRACT_PRICE","priceProtect":false,"origType":"MARKET","priceMatch":"NONE","selfTradePreventionMode":"EXPIRE_MAKER","goodTillDate":0,"updat
+2026-05-22T20:15:55 | INFO     | bot.orders                     | Order placed successfully  orderId=13176956646  status=NEW  executedQty=0.0000
